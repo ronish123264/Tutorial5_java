@@ -1,0 +1,100 @@
+
+===== LEVEL 2 - SECTION A: Strings & Receipts =====
+-- A1: sanitizeTitle() --
+"   the GREAT   gatsby  "  ->  "The Great Gatsby"
+"NON-effective   JAVA"  ->  "Non-effective Java"
+"  design    patterns   "  ->  "Design Patterns"
+
+-- A2: generateReceiptText() --
+========== KFA LIBRARY RECEIPT ==========
+Member Name : Aarav Shrestha
+Item Title  : The Great Gatsby
+ISBN        : B001
+Lending Days: 14
+Due Date    : __ / __ / ____  (to be stamped)
+------------------------------------------
+Thank you for visiting KFA Public Library!
+==========================================
+
+-- A2: == vs .equals() --
+isbn1 == isbn2       : false
+isbn1.equals(isbn2)  : true
+
+===== LEVEL 2 - SECTION B: Shelf Grid & Array Scans =====
+-- B1: shelf grid --
+Placed B001 at shelf 0, slot 0
+Placed B002 at shelf 0, slot 1
+Placed M001 at shelf 0, slot 2
+Placed D001 at shelf 0, slot 3
+Shelf 0: [B001] [B002] [M001] [D001] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] 
+Shelf 1: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] 
+Shelf 2: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] 
+Shelf 3: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] 
+Shelf 4: [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] [ empty ] 
+
+-- B2: findMostExpensive() / reverseInPlace() --
+Before reversal:
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+  [B003] Non-Effective Java by Joshua Bloch — Rs 450.50 (Available)
+  [B004] Design Patterns by Erich Gamma — Rs 100.00 (Available)
+  [B006] Java Fundamentals by Anish Rai — Rs 650.00 (Available)
+  [B007] Clean Code by Robert Martin — Rs 720.00 (Available)
+Most expensive: [B007] Clean Code by Robert Martin — Rs 720.00 (Available)
+After reversal:
+  [B007] Clean Code by Robert Martin — Rs 720.00 (Available)
+  [B006] Java Fundamentals by Anish Rai — Rs 650.00 (Available)
+  [B004] Design Patterns by Erich Gamma — Rs 100.00 (Available)
+  [B003] Non-Effective Java by Joshua Bloch — Rs 450.50 (Available)
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+
+===== LEVEL 2 - SECTION C: ArrayList Catalogue =====
+-- C1: addItem / searchByTitle / removeItem --
+Full catalogue:
+  [B001] The Great Gatsby by F. Scott Fitzgerald — Rs 855.00 (Available)
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+  [M002] Time Magazine (Issue #08-2026) — Rs 150.00 (Available)
+  [D002] Interstellar (169 min) — Rs 550.00 (Available)
+  [B004] Design Patterns by Erich Gamma — Rs 100.00 (Available)
+
+Search for "the":
+  [B001] The Great Gatsby by F. Scott Fitzgerald — Rs 855.00 (Available)
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+
+removeItem("M002") -> true
+removeItem("M002") again -> false
+
+-- C2: sorting with Comparator --
+Sorted by price (ascending):
+  [B004] Design Patterns by Erich Gamma — Rs 100.00 (Available)
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+  [D002] Interstellar (169 min) — Rs 550.00 (Available)
+  [B001] The Great Gatsby by F. Scott Fitzgerald — Rs 855.00 (Available)
+Sorted alphabetically by title:
+  [B004] Design Patterns by Erich Gamma — Rs 100.00 (Available)
+  [D002] Interstellar (169 min) — Rs 550.00 (Available)
+  [B001] The Great Gatsby by F. Scott Fitzgerald — Rs 855.00 (Available)
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+
+-- C3: undoRemove() --
+Restored: Time Magazine
+Catalogue after undo:
+  [B004] Design Patterns by Erich Gamma — Rs 100.00 (Available)
+  [D002] Interstellar (169 min) — Rs 550.00 (Available)
+  [B001] The Great Gatsby by F. Scott Fitzgerald — Rs 855.00 (Available)
+  [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+  [M002] Time Magazine (Issue #08-2026) — Rs 150.00 (Available)
+Nothing to undo - removal history is empty.
+
+===== LEVEL 2 - SECTION D: HashSet & HashMap =====
+-- D1: HashSet borrow / returnBook --
+borrow("B001") first time  -> true
+borrow("B001") again (double) -> false
+returnBook("B001") done - it can be borrowed again now
+borrow("B001") after return -> true
+
+-- D2: HashMap instant ISBN lookup --
+findByIsbn("B002") -> [B002] The Pragmatic Programmer by Andrew Hunt — Rs 399.00 (Available)
+findByIsbn("B999") -> null
+
+-- D3: HashMap most-borrowed report --
+Most borrowed: "Design Patterns" (4 times)

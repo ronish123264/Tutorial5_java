@@ -1,0 +1,64 @@
+KFA Public Library — Section A2: Concept Check
+================================================
+
+1. Encapsulation (Book class)
+------------------------------
+By keeping title, author, isbn, price and available as private fields and only
+exposing them through getters/setters, the Book class controls HOW its data can
+be changed — e.g. setPrice() rejects a negative value before it's ever stored.
+If the fields were public, any other class could set book.price = -500 directly,
+bypassing all validation and silently corrupting the object's state. Encapsulation
+also means we can change the internal representation later (e.g. store price as
+cents instead of rupees) without breaking any code outside Book, since callers
+only ever interact through the same getter/setter methods.
+
+2. Class vs Object
+--------------------
+Book is the class — it's the blueprint that says every book has a title, author,
+isbn, price and availability, and defines the behaviour (toString, getters,
+setters) all books share. An object is one specific instance of that blueprint
+sitting in memory — e.g. the Book object created as
+new Book("Clean Code", "Robert Martin", "B001", 850.00) is one particular copy
+on the shelf, with its own values for those fields. The class is written once;
+many distinct Book objects (Clean Code, Effective Java, Design Patterns, ...)
+can be created from it, each with independent state.
+
+3. Why totalBooks is static
+------------------------------
+totalBooks counts how many Book objects exist across the WHOLE program, not how
+many any single book "has" — that's a property of the class as a whole, not of
+one instance, so it belongs to the class (static) rather than to each object.
+If it weren't static, every new Book would get its own separate totalBooks field
+starting at 0 (or whatever it was initialised to), and incrementing it inside the
+constructor would only ever bring that one object's copy to 1. There would be no
+single shared counter, so getTotalBooks() couldn't report an accurate total
+count of books created — each object would only know about itself.
+
+
+================================================
+LEVEL 2 - Section A2: == vs .equals() for ISBN strings
+================================================
+
+Demo output:
+    isbn1 == isbn2       : false
+    isbn1.equals(isbn2)  : true
+
+Why the results differ:
+"==" compares object references, not content — it checks whether isbn1 and
+isbn2 point to the exact same object in memory. Because isbn2 was created
+with "new String(...)", it is a brand-new object on the heap with its own
+memory address, even though it holds the identical characters as isbn1
+(which came from the string pool). So "==" sees two different addresses and
+reports false. ".equals()", which String overrides to compare the actual
+character sequences inside the two objects, correctly reports true because
+both strings spell out the same ISBN.
+
+Why .equals() is the correct choice for comparing ISBNs:
+We care whether two ISBNs represent the same book, not whether they happen
+to be the same object in memory. Two ISBN strings could easily arrive from
+different sources (one typed by a member, one read back from the catalogue)
+and still be logically equal. Using "==" in that situation is a classic bug
+— it can silently return false for values that are conceptually identical,
+letting something like a duplicate-ISBN check pass when it shouldn't.
+".equals()" gives the content-based comparison that matching real-world
+identifiers like ISBNs actually requires.

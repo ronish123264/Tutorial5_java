@@ -1,0 +1,44 @@
+
+===== SECTION A: Book Blueprint =====
+[B001] Clean Code by Robert Martin — Rs 850.00 (Available)
+[B002] The Pragmatic Programmer by Andrew Hunt — Rs 799.00 (Available)
+[B003] Effective Java by Joshua Bloch — Rs 950.50 (Available)
+[B004] Design Patterns by Erich Gamma — Rs 1100.00 (Available)
+Total books created: 4
+
+===== SECTION B: Inheritance & Polymorphism =====
+[B005] 1984 by George Orwell — Rs 400.00 (Available) | Lending period: 14 days
+[M001] National Geographic (Issue #07-2026) — Rs 250.00 (Available) | Lending period: 7 days
+[D001] Inception (148 min) — Rs 500.00 (Available) | Lending period: 5 days
+After renewing the book by 7 days -> 21 days
+
+===== SECTION C: Exceptions & Packages =====
+Borrowed successfully: Java Fundamentals
+Transaction processed for: Java Fundamentals
+Sorry, could not borrow — Java Fundamentals is currently on loan.
+Transaction processed for: Java Fundamentals
+Returned late — Item returned 3 day(s) late. (3 day(s) overdue)
+Transaction processed for: Time Magazine
+
+===== SECTION D: Strings =====
+-- D1: Member IDs --
+Aarav Shrestha -> AARSH981
+Sita Gurung    -> SITGU178
+Madonna        -> MADON302
+
+-- D2: ISBN Validation --
+9789351775158 -> VALID
+978935177515 -> INVALID
+97893517A5158 -> INVALID
+0789351775158 -> INVALID
+
+-- D3: Catalogue Report --
+=== KFA Catalogue Report ===
+- Java Fundamentals : On Loan
+- Time Magazine : Available
+- Interstellar : Available
+
+-- D3: Search for "time" --
+=== KFA Catalogue Report ===
+- Time Magazine : Available
+
